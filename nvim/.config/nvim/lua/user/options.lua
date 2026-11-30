@@ -1,3 +1,5 @@
+vim.loader.enable()
+
 vim.opt.backup = false                          -- creates a backup file
 vim.opt.cmdheight = 0                           -- more space in the neovim command line for displaying messages
 vim.opt.completeopt = { "menuone", "noselect" } -- mostly just for cmp
@@ -32,6 +34,7 @@ vim.opt.cursorline = true                       -- Highlight cursorline
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = false
+vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 vim.g.netrw_banner = 0
 vim.g.netrw_mouse = 2
@@ -48,15 +51,13 @@ vim.g.neovide_window_blurred = true
 vim.cmd("set whichwrap+=<,>,[,],h,l")
 vim.cmd([[set iskeyword+=-]])
 
-vim.cmd([[set listchars=tab:>=,trail:.,space:.]])
-
 -- Highlight on yank
 local highlight_group = vim.api.nvim_create_augroup('YankHighlight', { clear = true })
 vim.api.nvim_create_autocmd('TextYankPost', {
 	group = highlight_group,
 	pattern = '*',
 	callback = function()
-		vim.highlight.on_yank({
+		vim.hl.on_yank({
 			higroup = 'IncSearch',
 			timeout = 40,
 		})
@@ -64,7 +65,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 })
 
 local indentchars_group = vim.api.nvim_create_augroup('FileTypeSettings', { clear = true })
-local listfts = { javascript = true, typescript = true }
+local listfts = { typescript = true }
 vim.api.nvim_create_autocmd('BufEnter',{
 	group = indentchars_group,
 	pattern = '*',

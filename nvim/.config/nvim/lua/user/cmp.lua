@@ -2,6 +2,8 @@ local M = {
 	"hrsh7th/nvim-cmp",
 	event = "InsertEnter",
 	dependencies = {
+		"hrsh7th/cmp-calc",
+		"hrsh7th/cmp-nvim-lsp-signature-help",
 		{
 			"hrsh7th/cmp-nvim-lsp",
 			event = "InsertEnter",
@@ -99,6 +101,7 @@ function M.config()
 			})
 		},
 		sources = {
+			{ name = "lazydev", group_index = 0 },
 			{ name = "nvim_lsp" },
 			{ name = "luasnip" },
 			{ name = "nvim_lua" },

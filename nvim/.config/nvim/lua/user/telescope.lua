@@ -9,13 +9,14 @@ local M = {
 			cond = function()
 				return vim.fn.executable 'make' == 1
 			end,
-			},
-			'nvim-telescope/telescope-ui-select.nvim',
-			'nvim-tree/nvim-web-devicons',
-			{
-				"nvim-telescope/telescope-frecency.nvim",
-				dependencies = { "kkharji/sqlite.lua" }
-			}
+		},
+		'nvim-telescope/telescope-ui-select.nvim',
+		'nvim-telescope/telescope-project.nvim',
+		'nvim-tree/nvim-web-devicons',
+		{
+			"nvim-telescope/telescope-frecency.nvim",
+			dependencies = { "kkharji/sqlite.lua" }
+		},
 	},
 }
 
@@ -89,6 +90,7 @@ function M.config()
 	pcall(require('telescope').load_extension, 'fzf')
 	pcall(require('telescope').load_extension, 'ui-select')
 	pcall(require('telescope').load_extension, 'frecency')
+	pcall(require('telescope').load_extension, 'project')
 
 	-- See `:help telescope.builtin`
 	local builtin = require 'telescope.builtin'

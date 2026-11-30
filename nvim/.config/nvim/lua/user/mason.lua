@@ -9,14 +9,13 @@ function M.config()
 	local servers = {
 		"cssls",
 		"html",
-		-- "ts_ls",
 		"bashls",
 		"jsonls",
 		"clangd",
 		"gopls",
 		"rust_analyzer",
 		"lua_ls",
-		"tsserver",
+		"ts_ls",
 		"zls",
 	}
 

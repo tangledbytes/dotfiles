@@ -14,7 +14,7 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup {
   spec = LAZY_PLUGIN_SPEC,
   install = {
-    colorscheme = { "onedark", "default" },
+    colorscheme = { "gruvbox", "default" },
   },
   ui = {
     border = "rounded",
@@ -22,5 +22,9 @@ require("lazy").setup {
   change_detection = {
     enabled = true,
     notify = false,
+  },
+  -- No plugins need luarocks; disable to keep :checkhealth clean.
+  rocks = {
+    enabled = false,
   },
 }
