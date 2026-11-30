@@ -99,6 +99,14 @@ function drnd() {
 				zsh -c "exec tmux new-session -A -D -c ~ -s $container_name-home"
 }
 
+function mkfile() {
+	local file="$1"
+	local dir="$(dirname $file)"
+	if [ ! -f "$file" ]; then
+		mkdir -p "$dir" && touch "$file"
+	fi
+}
+
 # SETUP ITERM2 INTEGRATION ===================================================================
 # if [ -e "${HOME}/.iterm2_shell_integration.zsh" ]; then
 #   source "${HOME}/.iterm2_shell_integration.zsh"

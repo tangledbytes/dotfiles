@@ -1,6 +1,6 @@
 # SETUP ENVIRONMENT VARIABLES ================================================================
-path+=("$HOME/bin")
-path+=("$HOME/.local/bin")
+path=("$HOME/bin" $path)
+path=("$HOME/.local/bin" $path)
 export PATH
 
 export GPG_TTY=$(tty)
