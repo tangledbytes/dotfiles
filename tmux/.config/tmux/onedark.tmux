@@ -62,6 +62,12 @@ setw "window-status-separator" ""
 set "window-style" "fg=$onedark_comment_grey"
 set "window-active-style" "fg=$onedark_white"
 
+# Popup (floating pane) colors: the patched tmux build defaults these to an
+# opaque grey (themedarkgrey), so set them explicitly to match the theme.
+# Attributes are ignored for popup styles.
+setw "popup-style" "fg=$onedark_white,bg=default"
+setw "popup-border-style" "fg=$onedark_green,bg=default"
+
 set "pane-border-fg" "$onedark_white"
 set "pane-border-bg" "$onedark_black"
 set "pane-active-border-fg" "$onedark_green"
